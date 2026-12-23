@@ -116,6 +116,11 @@ export const skills: Skill[] = [
       "Redesigns apps that look AI-made",
       "https://github.com/Lokendrakushwah12/lokendra.tech/tree/main/skills/un-slop",
     ],
+    [
+      "first-principles",
+      "Works a problem from checked facts",
+      "https://github.com/Lokendrakushwah12/lokendra.tech/tree/main/skills/first-principles",
+    ],
   ]),
   ...by("arlan", [
     ["design-system-boss", "Runs the others"],
