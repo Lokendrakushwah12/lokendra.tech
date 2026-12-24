@@ -156,6 +156,12 @@ export const skills: Skill[] = [
     here("blog-engine", "Builds an SEO/AEO blog engine"),
     here("un-slop", "Redesigns apps that look AI-made"),
     here("first-principles", "Reasons from checked facts"),
+    [
+      "harness",
+      "Plans, checks and learns from corrections",
+      "https://github.com/Lokendrakushwah12/lokendra.tech/tree/main/plugins/harness",
+      "https://raw.githubusercontent.com/Lokendrakushwah12/lokendra.tech/HEAD/plugins/harness/README.md",
+    ],
   ]),
   ...by("arlan", [
     ["design-system-boss", "Runs the others"],
