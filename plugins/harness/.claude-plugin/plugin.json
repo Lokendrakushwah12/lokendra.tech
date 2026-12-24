@@ -1,0 +1,8 @@
+{
+  "name": "harness",
+  "version": "0.1.0",
+  "license": "MIT",
+  "description": "Working rules, cheaper helpers, a cross-check and a weekly review that learns from your corrections.",
+  "author": { "name": "Lokendra Kushwah", "url": "https://github.com/Lokendrakushwah12" },
+  "homepage": "https://github.com/Lokendrakushwah12/lokendra.tech/tree/main/plugins/harness"
+}
