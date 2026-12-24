@@ -9,6 +9,7 @@ HINT = re.compile(
     r"\b(again|still|why|i (?:told|said|asked)|already|don'?t|never|always|stop|wrong|missed|forgot|didn'?t|instead|"
     r"are you sure|verify|proof|too (?:long|much|many)|jargon|short|not working|yourself|better|shallow|remember)\b", re.I)
 SKIP = ("<", "Caveat:", "This session is being continued", "[Request", "Base directory", "Background from", "Task from", "You are ", "Something went wrong while", "The app was quit")
+RETRY = re.compile(r"(?:try|push|clean|run)(?: it)? again[.!]?", re.I)
 
 seen, found = set(), []
 usage = collections.defaultdict(lambda: [0, 0, 0])
@@ -42,7 +43,7 @@ for f in glob.glob(os.path.expanduser("~/.claude/projects/**/*.jsonl"), recursiv
             c = "\n".join(b.get("text", "") for b in c if b.get("type") == "text")
         c = re.sub(r"<([a-z_-]+)\b[^>]*>.*?</\1[^>]*>", "", c or "", flags=re.S).strip()
         key = (d.get("timestamp"), c[:80])
-        if not c or c.startswith(SKIP) or len(c) > 400 or key in seen or not HINT.search(c):
+        if not c or c.startswith(SKIP) or len(c) > 400 or key in seen or RETRY.fullmatch(c) or not HINT.search(c):
             continue
         seen.add(key)
         found.append((d["timestamp"][:10], f.rsplit("/", 1)[-1][:6], os.path.basename(d.get("cwd", ""))[:22], " ".join(c.split())[:220]))

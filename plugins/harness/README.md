@@ -47,6 +47,12 @@ Put them in `~/.claude/CLAUDE.md`. They win over these rules in your chats. `sco
 
 `tester` can use the desktop app's built-in browser and Claude in Chrome. For another browser tool, use a normal helper.
 
+## Borrowed ideas
+
+Written from scratch, with ideas from these MIT-licensed projects: testing a task without the rule first, and capping review rounds, from [superpowers](https://github.com/obra/superpowers); picking the cheapest fix that works, from [compound-engineering](https://github.com/EveryInc/compound-engineering-plugin); checking whether past changes still hold, from [terencebristol-toolkit](https://github.com/TerenceBristol/terencebristol-toolkit); reading past chats for corrections is also how [claude-reflect](https://github.com/BayramAnnakov/claude-reflect) works.
+
+If you want a full plan-and-review method, use superpowers. This one stays small on purpose: few stops and few tokens.
+
 ## Releasing
 
 Updates reach people only when `version` in `.claude-plugin/plugin.json` changes, so raise it with each merged change.

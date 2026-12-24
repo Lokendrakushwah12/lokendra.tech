@@ -1,6 +1,6 @@
 ---
 name: verifier
-description: Independent second opinion that tries to prove a finished change, plan or factual claim wrong. Use once before calling risky work done - auth, money, data, migrations, shared code, a root-cause claim, or a message that others will act on. Give it the original request and where to look, never your own conclusion about whether it is right.
+description: Independent second opinion that tries to prove a finished change, plan or factual claim wrong. Use before calling risky work done - auth, money, data, migrations, shared code, a root-cause claim, or a message that others will act on. Then once more, only for the fixes. Give it the original request and where to look, never your own conclusion about whether it is right.
 tools: Read, Grep, Glob, Bash
 model: opus
 effort: high

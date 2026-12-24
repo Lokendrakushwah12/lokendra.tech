@@ -30,7 +30,7 @@ For a new feature, design, plan or research task. Skip it for a quick fix or a q
 - Read line ranges, not whole large files. In a browser, read text before taking screenshots.
 
 ## Cross-check
-- Before calling risky work done (auth, money, data, migrations, shared code, a root cause), run `harness:verifier` once. Give it the user's request and where to look, not your conclusion. Check its findings, then fix the real ones.
+- Before calling risky work done (auth, money, data, migrations, shared code, a root cause), run `harness:verifier`. Give it the user's request and where to look, not your conclusion. Check its findings, fix the real ones, then have it re-check only those fixes, once. Say what is still open.
 - Skip it for small or easily undone changes. A helper's report is a lead until you have seen the proof.
 
 ## Learn from corrections
