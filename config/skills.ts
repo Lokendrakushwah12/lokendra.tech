@@ -1,68 +1,105 @@
 // Skills I use, mine and other people's. To track a new one, add a row to its
 // creator's list below (or add a creator to `creators` first).
+//
+// `repo` is where a skill's row links to. `files` is where its SKILL.md can be
+// read from, so the page can show it; leave it empty when there is none.
 
 export const creators = {
   lokendra: {
     name: "Lokendra",
     url: "https://github.com/Lokendrakushwah12/claude-s",
     repo: "https://github.com/Lokendrakushwah12/claude-s/tree/main/skills",
+    files:
+      "https://raw.githubusercontent.com/Lokendrakushwah12/claude-s/HEAD/skills",
   },
   arlan: {
     name: "Arlan Marat",
     url: "https://design.how",
     repo: "https://github.com/arla6ka/design.how/tree/main/skills",
+    files: "https://raw.githubusercontent.com/arla6ka/design.how/HEAD/skills",
   },
   vercel: {
     name: "Vercel",
     url: "https://github.com/vercel-labs/skills",
     repo: "https://github.com/vercel-labs/skills/tree/main/skills",
+    files: "https://raw.githubusercontent.com/vercel-labs/skills/HEAD/skills",
   },
   emil: {
     name: "Emil Kowalski",
     url: "https://aiforui.dev/skills",
     repo: "https://aiforui.dev/skills",
+    files: "https://raw.githubusercontent.com/emilkowalski/skills/HEAD/skills",
   },
   lucas: {
     name: "Lucas Marques",
     url: "https://hairline.lucasmarkes.com",
     repo: "https://github.com/lucasmarkes/hairline/tree/main/skills",
+    files: "https://raw.githubusercontent.com/lucasmarkes/hairline/HEAD/skills",
   },
   jakub: {
     name: "Jakub Antalik",
     url: "https://transitions.dev",
     repo: "https://github.com/Jakubantalik/transitions.dev/tree/main/skills",
+    files:
+      "https://raw.githubusercontent.com/Jakubantalik/transitions.dev/HEAD/skills",
   },
   benji: {
     name: "Benji Taylor",
     url: "https://github.com/benjitaylor/skills",
     repo: "https://github.com/benjitaylor/skills/tree/main",
+    files: "https://raw.githubusercontent.com/benjitaylor/skills/HEAD",
   },
   dan: {
     name: "Dan McAteer",
     url: "https://github.com/DannyMac180/skills",
     repo: "https://github.com/DannyMac180/skills/tree/main",
+    files: "https://raw.githubusercontent.com/DannyMac180/skills/HEAD",
   },
   meng: {
     name: "Meng To",
     url: "https://fil.design/skills",
     repo: "https://fil.design/skills",
+    files:
+      "https://raw.githubusercontent.com/MengTo/Skills/HEAD/agent-skills/web-design",
   },
   krehel: {
     name: "Jakub Krehel",
     url: "https://jakub.kr/skills",
     repo: "https://github.com/jakubkrehel/skills/tree/main/skills",
+    files: "https://raw.githubusercontent.com/jakubkrehel/skills/HEAD/skills",
   },
   // one-skill creators: every row below passes its own link
   filip: {
     name: "Filip Wojda",
     url: "https://www.regards.design/skill",
     repo: "",
+    files: "",
   },
-  leon: { name: "Leon Lin", url: "https://tasteskill.dev", repo: "" },
-  dipesh: { name: "Dipesh", url: "https://diip3sh.github.io/feel", repo: "" },
-  ryan: { name: "Ryan", url: "https://skills.wheresryan.sh/anatomy", repo: "" },
-  anshu: { name: "Anshu Chimala", url: "https://anshu.dev", repo: "" },
-  rea: { name: "REA", url: "https://rea.tools", repo: "" },
+  leon: {
+    name: "Leon Lin",
+    url: "https://tasteskill.dev",
+    repo: "",
+    files: "",
+  },
+  dipesh: {
+    name: "Dipesh",
+    url: "https://diip3sh.github.io/feel",
+    repo: "",
+    files: "",
+  },
+  ryan: {
+    name: "Ryan",
+    url: "https://skills.wheresryan.sh/anatomy",
+    repo: "",
+    files: "",
+  },
+  anshu: {
+    name: "Anshu Chimala",
+    url: "https://anshu.dev",
+    repo: "",
+    files: "",
+  },
+  rea: { name: "REA", url: "https://rea.tools", repo: "", files: "" },
 } as const;
 
 export type CreatorId = keyof typeof creators;
@@ -72,19 +109,33 @@ export type Skill = {
   description: string;
   creator: CreatorId;
   href: string;
+  /** address of the skill's SKILL.md as plain text, when it has one */
+  file?: string;
 };
 
-// a row is [name, description, link?]; the link defaults to `<creator repo>/<name>`
-const by = (
-  creator: CreatorId,
-  rows: [name: string, description: string, href?: string][],
-): Skill[] =>
-  rows.map(([name, description, href]) => ({
-    name,
-    description,
-    creator,
-    href: href ?? `${creators[creator].repo}/${name}`,
-  }));
+// A row is [name, description, link?, file?]. The link defaults to
+// `<creator repo>/<name>` and the file to `<creator files>/<name>/SKILL.md`.
+type Row = [name: string, description: string, href?: string, file?: string];
+
+const by = (creator: CreatorId, rows: Row[]): Skill[] =>
+  rows.map(([name, description, href, file]) => {
+    const { repo, files } = creators[creator];
+    return {
+      name,
+      description,
+      creator,
+      href: href ?? `${repo}/${name}`,
+      file: file ?? (files ? `${files}/${name}/SKILL.md` : undefined),
+    };
+  });
+
+// a skill that lives in this site's own repo, under skills/<name>
+const here = (name: string, description: string): Row => [
+  name,
+  description,
+  `https://github.com/Lokendrakushwah12/lokendra.tech/tree/main/skills/${name}`,
+  `https://raw.githubusercontent.com/Lokendrakushwah12/lokendra.tech/HEAD/skills/${name}/SKILL.md`,
+];
 
 export const skills: Skill[] = [
   ...by("lokendra", [
@@ -101,26 +152,10 @@ export const skills: Skill[] = [
     ["amv-edit", "Cuts an anime music video"],
     ["archive-footage", "Finds public-domain film"],
     ["x-video-frames", "Pulls frames from a video link"],
-    [
-      "plan-artifact",
-      "Builds a decision-ready plan page",
-      "https://github.com/Lokendrakushwah12/lokendra.tech/tree/main/skills/plan-artifact",
-    ],
-    [
-      "blog-engine",
-      "Builds an SEO/AEO blog engine",
-      "https://github.com/Lokendrakushwah12/lokendra.tech/tree/main/skills/blog-engine",
-    ],
-    [
-      "un-slop",
-      "Redesigns apps that look AI-made",
-      "https://github.com/Lokendrakushwah12/lokendra.tech/tree/main/skills/un-slop",
-    ],
-    [
-      "first-principles",
-      "Works a problem from checked facts",
-      "https://github.com/Lokendrakushwah12/lokendra.tech/tree/main/skills/first-principles",
-    ],
+    here("plan-artifact", "Builds a decision-ready plan page"),
+    here("blog-engine", "Builds an SEO/AEO blog engine"),
+    here("un-slop", "Redesigns apps that look AI-made"),
+    here("first-principles", "Reasons from checked facts"),
   ]),
   ...by("arlan", [
     ["design-system-boss", "Runs the others"],
@@ -174,6 +209,7 @@ export const skills: Skill[] = [
       "make-interfaces-feel-better",
       "Applies the small UI details",
       "https://github.com/jakubkrehel/make-interfaces-feel-better",
+      "https://raw.githubusercontent.com/jakubkrehel/make-interfaces-feel-better/HEAD/skills/make-interfaces-feel-better/SKILL.md",
     ],
   ]),
   ...by("lucas", [
@@ -196,6 +232,7 @@ export const skills: Skill[] = [
       "taste-skill",
       "Gives an agent art direction",
       "https://github.com/Leonxlnx/taste-skill",
+      "https://raw.githubusercontent.com/Leonxlnx/taste-skill/HEAD/skills/taste-skill/SKILL.md",
     ],
   ]),
   ...by("dipesh", [
@@ -203,6 +240,7 @@ export const skills: Skill[] = [
       "feel",
       "Builds physics-based interactions",
       "https://github.com/diip3sh/feel",
+      "https://raw.githubusercontent.com/diip3sh/feel/HEAD/SKILL.md",
     ],
   ]),
   ...by("ryan", [
@@ -210,6 +248,7 @@ export const skills: Skill[] = [
       "anatomy",
       "Draws isometric machines",
       "https://github.com/wheresryan22/anatomy",
+      "https://raw.githubusercontent.com/wheresryan22/anatomy/HEAD/SKILL.md",
     ],
   ]),
   ...by("anshu", [
@@ -217,6 +256,7 @@ export const skills: Skill[] = [
       "dream-loop",
       "Makes 3D visuals in Blender",
       "https://github.com/achimala/dream-loop",
+      "https://raw.githubusercontent.com/achimala/dream-loop/HEAD/SKILL.md",
     ],
   ]),
   ...by("rea", [["rea", "Reverse engineers anything", "https://rea.tools"]]),
