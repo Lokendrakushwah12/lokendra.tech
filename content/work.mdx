@@ -9,24 +9,22 @@ description: "A comprehensive overview of my professional journey and experience
 
 <RoleHeading title="Software Engineer at Keychain" date="Sep 2025 - Present" />
 
-Keychain is an ERP for food & beverage manufacturers. I work on the internal AI agent platform and ship features across the frontend and the ERP data layer. I also run frontend releases and I'm on call, so performance work and production incidents are as much the job as the roadmap is.
+Keychain is an ERP for food & beverage manufacturers. I build the internal AI agent platform, built most of the web form fields for the rebuilt Operator Mode, and ship features across the frontend and the ERP data layer. I also run frontend releases and I'm on call, so performance work and production incidents are as much the job as the roadmap is.
 
 **The internal AI platform.** [Keychain's internal AI](/internal-tool) agent answers questions about our customers using sales calls, the CRM, email and our data warehouse. It also runs workflows that act on what they find, like a daily brief for each sales rep. Most of the work is deciding what the agent is allowed to see and do, and for whom.
 
-- Built access control: each person only sees the data they're allowed to, can ask for more from their profile, and admins approve it in one place.
-- Let people build their own workflows from SQL queries, AI steps and small bits of code. A workflow only sees what its owner can see, and its queries are checked before it can be turned on.
-- Built a chat where you describe a workflow in plain English and the agent builds or changes it for you.
-- Built a web search step that text on a web page can't take over, with a daily spending limit on every search and AI call.
-- Workflows can now make files (spreadsheets, PDFs, Word docs, slides), share report pages, send Slack messages with buttons and send email from the owner's own inbox. Docs they make can be edited, with full version history.
-- Built a daily meeting digest for sales reps, with a pre-call brief from the CRM and buttons to mark each meeting as held, no-show or rescheduled.
-- Fixed the safety checks that decide who a workflow may message, and added a scored test set for the AI that reviews every change.
-- Redesigned the whole UI on a shared component library, with live progress while a workflow runs and Cmd+K search.
+Two of us built most of it, alongside our product work. What I built comes down to four things:
 
-211 PRs (167 merged, 44 open), +138.7K/-16.3K lines of code.
+- **Access and safety** - Each person only sees the data they're allowed to, can ask for more from their profile, and admins approve it in one place. A workflow only sees what its owner can see and only messages people it is allowed to. Web search can't be taken over by text on a page, and every search and AI call counts against a daily spending limit.
+- **Workflows anyone can build** - People describe a workflow in plain English and the agent builds it from SQL queries, AI steps and small bits of code. Workflows make files, report pages, Slack messages with buttons and email from the owner's own inbox, and everything they make lives in one place that can be searched and shared.
+- **A platform other teams extend** - A team publishes a skill once and every Claude connected to the platform can use it. Two other teams now contribute to it.
+- **Fast and dependable** - Redesigned the whole UI on a shared component library, with live progress while a workflow runs and Cmd+K search. Long runs have their own worker lanes, so one slow run can't hold up the rest, and a scored test set checks the AI that reviews every change.
+
+235 PRs (231 merged, 4 open), +159.4K/-18.0K lines of code, and 1,231 commits on main as of 24 Dec 2026.
 
 #### Top 2 Contributor to the internal AI platform
 
-![The internal AI platform contributions - 972 commits, 168,192 additions, 25,292 deletions](/experience/lokendra-galaxy-contr.webp)
+![The internal AI platform contributions in October 2026 - 972 commits, 168,192 additions, 25,292 deletions](/experience/lokendra-galaxy-contr.webp)
 
 <GalaxyFlow />
 
@@ -42,6 +40,16 @@ Keychain is an ERP for food & beverage manufacturers. I work on the internal AI 
 
 </ScreenshotGrid>
 
+In December a kudos post in the engineering channel credited the platform with "democratizing access to data for everyone".
+
+**Operator Mode revamp.** Operator Mode is the screen people on the factory floor use to run their tasks: pull stock, weigh ingredients, fill in checklists. The team rebuilt it so every form runs on one shared engine, and gave it a new UI. My part was the web form fields and the design finish.
+
+- **Form fields** - Wrote the first version of 28 of the 38 web field views on the new engine, from production steps and tables to the ERP pickers and the weighing task.
+- **Nothing left behind** - A CI gate requires every field type to have a view on the new engine or a ticket that says why not, so the migration could not quietly skip one.
+- **Design parity** - Matched the new app to the design prototype without changing how any task behaves, then took it through QA and the security review.
+
+Every customer was on the new forms by 23 Nov 2026, and the new UI went live for all customers on 9 Dec 2026.
+
 **AI extraction.** I built Customer AI extraction - the shared platform data layer plus the review, approval and bulk error-resolution UI - and fixed false DUPLICATE flagging in document ingestion, load-tested against a 4,500-row customer file.
 
 <ExtractionPipeline />
@@ -50,7 +58,11 @@ Keychain is an ERP for food & beverage manufacturers. I work on the internal AI 
 
 <MonolithSplit />
 
-**Root-cause work.** Traced 119 of 326 sales orders with null address foreign keys back to a single ERP migration batch. Bounded 11 vendor billing-address overwrites to one integration window using Postgres audit tables. Fixed multi-page dispatch PDFs rendering overlapping text, work-order quantities silently zeroed by 2-decimal rounding, and delivery dates shifting a day because date-only values were stored as epoch timestamps.
+**Root-cause work.** When production data goes wrong, I trace it to the cause and measure how far it spread before anything is fixed.
+
+- **One cause, not many** - A blank address on the sales order screen led back through the API and the database to a single ERP migration batch: 119 of 326 sales orders had lost their address link.
+- **A measured blast radius** - Postgres audit tables pinned 11 vendor billing-address overwrites to one integration window, so the damage was a known list and not a guess.
+- **Errors that raise no error** - Fixed the quiet kind of bug that gives a wrong answer without failing: work-order quantities rounded down to zero, delivery dates shifting by a day, and dispatch PDFs printing text on top of itself.
 
 <IncidentTrace />
 
@@ -62,9 +74,11 @@ Keychain is an ERP for food & beverage manufacturers. I work on the internal AI 
 
 <GitHubGraph username="lokendra-keychain" profileSrc="/experience/lokendra-keychain-gh.webp" scrollFade />
 
-#### Top 6 Contributor to webapp-monorepo
+#### Top 6 Contributor to webapp-monorepo since joining
 
-![webapp-monorepo contributions - 336 commits, 288,997 additions, 70,798 deletions](/experience/lokendra-keychain-contr.png)
+![webapp-monorepo contributions in an earlier screenshot - 336 commits, 288,997 additions, 70,798 deletions](/experience/lokendra-keychain-contr.png)
+
+594 commits on main since September 2025, sixth of 86 contributors over that time.
 
 <LinesBG />
 
